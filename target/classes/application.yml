@@ -1,0 +1,125 @@
+# ============================================
+# ATTENDANCE GATEWAY - MAIN CONFIGURATION
+# ============================================
+
+spring:
+  application:
+    name: attendance-gateway
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/attendance_db
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:root}
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      maximum-pool-size: 20
+      minimum-idle: 5
+      connection-timeout: 30000
+      idle-timeout: 600000
+      max-lifetime: 1800000
+
+  jpa:
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+    hibernate:
+      ddl-auto: validate
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+        hbm2ddl:
+          auto: update
+        use_sql_comments: true
+        jdbc:
+          batch_size: 20
+          fetch_size: 50
+          lob:
+            non_contextual_creation: true
+        order_inserts: true
+        order_updates: true
+
+  flyway:
+    enabled: false
+
+# ============================================
+# SENTRY API CONFIGURATION
+# ============================================
+sentry:
+  api:
+    base-url: https://sentrygateway.attendanceportal.com/api/attendance
+    token-url: https://sentrygateway.attendanceportal.com/token
+    username: ${SENTRY_API_USERNAME:admin}
+    password: ${SENTRY_API_PASSWORD:admin123}
+    token-cache-duration: 82800
+    connection-timeout: 5000
+    read-timeout: 10000
+
+# ============================================
+# JWT CONFIGURATION (Dashboard Auth)
+# ============================================
+jwt:
+  issuer: attendance-gateway
+  secret: ${JWT_SECRET:fmasfnannenn3jn23nj4nn54jn2j4n32n@#GDFGG^%*NJVGHBFHFEHE3###}
+  expiration: 86400000
+  username: ${JWT_ADMIN_USERNAME:admin}
+  password: ${JWT_ADMIN_PASSWORD:kosin2026}
+
+# ============================================
+# GATEWAY CONFIGURATION
+# ============================================
+gateway:
+  host: 0.0.0.0
+  port: 7890
+
+# ============================================
+# APPLICATION CONFIGURATION
+# ============================================
+app:
+  alerts:
+    pending-threshold: 1000
+    dead-threshold: 50
+    last-success-max-age-minutes: 60
+
+  retention:
+    enabled: true
+    sent-days: 7
+    dead-days: 30
+    pending-days: 30
+    interval-minutes: 60
+
+  sender:
+    enabled: true
+    workers: 10
+    max-retries: 5
+    base-backoff-ms: 5000
+    max-backoff-ms: 300000
+    stuck-processing-minutes: 10
+
+server:
+  port: 8081
+  servlet:
+    context-path: /
+  shutdown: graceful
+  error:
+    include-message: always
+    include-binding-errors: always
+
+logging:
+  level:
+    root: INFO
+    com.example.gateway: DEBUG
+    org.springframework.security: INFO
+    org.hibernate.SQL: DEBUG
+  file:
+    name: logs/gateway.log
+    max-size: 100MB
+    max-history: 30
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,env
+  endpoint:
+    health:
+      show-details: always

@@ -1,0 +1,66 @@
+version: '3.8'
+
+services:
+  # PostgreSQL Database
+  postgres:
+    image: postgres:14-alpine
+    container_name: attendance-db-prod
+    restart: always
+    environment:
+      POSTGRES_DB: attendance_db
+      POSTGRES_USER: ${DB_USERNAME}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./backups:/backups
+    networks:
+      - attendance-network
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USERNAME}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Attendance Gateway API
+  gateway:
+    build: .
+    container_name: attendance-gateway
+    restart: always
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      SPRING_PROFILES_ACTIVE: prod
+      SERVER_PORT: 8081
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/attendance_db
+      SPRING_DATASOURCE_USERNAME: ${DB_USERNAME}
+      SPRING_DATASOURCE_PASSWORD: ${DB_PASSWORD}
+      SENTRY_API_BASE_URL: ${SENTRY_API_BASE_URL}
+      SENTRY_API_TOKEN_URL: ${SENTRY_API_TOKEN_URL}
+      SENTRY_API_USERNAME: ${SENTRY_API_USERNAME}
+      SENTRY_API_PASSWORD: ${SENTRY_API_PASSWORD}
+      JWT_SECRET: ${JWT_SECRET}
+      JWT_ADMIN_PASSWORD: ${JWT_ADMIN_PASSWORD}
+      JAVA_OPTS: "-Xmx512m -Xms256m"
+    ports:
+      - "8081:8081"
+    volumes:
+      - ./logs:/app/logs
+    networks:
+      - attendance-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8081/actuator/health"]
+      interval: 30s
+      timeout: 3s
+      retries: 3
+      start_period: 40s
+
+volumes:
+  postgres_data:
+    driver: local
+
+networks:
+  attendance-network:
+    driver: bridge
