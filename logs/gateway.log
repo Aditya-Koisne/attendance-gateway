@@ -10897,3 +10897,190 @@ org.springframework.web.bind.MethodArgumentNotValidException: Validation failed 
 2025-12-30 04:34:44.456 [SpringApplicationShutdownHook] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - Closing JPA EntityManagerFactory for persistence unit 'default'
 2025-12-30 04:34:44.459 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
 2025-12-30 04:34:44.464 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+2025-12-30 12:05:09.080 [background-preinit] INFO  o.h.validator.internal.util.Version - HV000001: Hibernate Validator 8.0.1.Final
+2025-12-30 12:05:09.135 [main] INFO  c.example.gateway.GatewayApplication - Starting GatewayApplication using Java 21.0.4 with PID 17232 (D:\Kosine\ConsysAMS\attendance-gateway\target\classes started by dell in D:\Kosine\ConsysAMS\attendance-gateway)
+2025-12-30 12:05:09.137 [main] DEBUG c.example.gateway.GatewayApplication - Running with Spring Boot v3.3.0, Spring v6.1.8
+2025-12-30 12:05:09.139 [main] INFO  c.example.gateway.GatewayApplication - No active profile set, falling back to 1 default profile: "default"
+2025-12-30 12:05:10.118 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2025-12-30 12:05:10.193 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 69 ms. Found 3 JPA repository interfaces.
+2025-12-30 12:05:10.963 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8081 (http)
+2025-12-30 12:05:10.974 [main] INFO  o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8081"]
+2025-12-30 12:05:10.977 [main] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+2025-12-30 12:05:10.978 [main] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.24]
+2025-12-30 12:05:11.040 [main] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2025-12-30 12:05:11.041 [main] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 1856 ms
+2025-12-30 12:05:11.261 [main] DEBUG c.e.g.c.s.JwtAuthenticationFilter - Filter 'jwtAuthenticationFilter' configured for use
+2025-12-30 12:05:11.401 [main] INFO  o.h.jpa.internal.util.LogHelper - HHH000204: Processing PersistenceUnitInfo [name: default]
+2025-12-30 12:05:11.456 [main] INFO  org.hibernate.Version - HHH000412: Hibernate ORM core version 6.5.2.Final
+2025-12-30 12:05:11.487 [main] INFO  o.h.c.i.RegionFactoryInitiator - HHH000026: Second-level cache disabled
+2025-12-30 12:05:11.745 [main] INFO  o.s.o.j.p.SpringPersistenceUnitInfo - No LoadTimeWeaver setup: ignoring JPA class transformer
+2025-12-30 12:05:11.769 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2025-12-30 12:05:11.967 [main] INFO  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@12d35bc9
+2025-12-30 12:05:11.969 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2025-12-30 12:05:12.010 [main] WARN  org.hibernate.orm.deprecation - HHH90000025: PostgreSQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2025-12-30 12:05:12.880 [main] INFO  o.h.e.t.j.p.i.JtaPlatformInitiator - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2025-12-30 12:05:12.989 [main] DEBUG org.hibernate.SQL - 
+    alter table if exists device_status 
+       alter column last_error set data type TEXT
+2025-12-30 12:05:13.003 [main] DEBUG org.hibernate.SQL - 
+    alter table if exists punches 
+       alter column raw_data set data type TEXT
+2025-12-30 12:05:13.024 [main] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - Initialized JPA EntityManagerFactory for persistence unit 'default'
+2025-12-30 12:05:13.312 [main] INFO  o.s.s.c.a.a.c.InitializeAuthenticationProviderBeanManagerConfigurer$InitializeAuthenticationProviderManagerConfigurer - Global AuthenticationManager configured with AuthenticationProvider bean with name authenticationProvider
+2025-12-30 12:05:13.313 [main] WARN  o.s.s.c.a.a.c.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer - Global AuthenticationManager configured with an AuthenticationProvider bean. UserDetailsService beans will not be used for username/password login. Consider removing the AuthenticationProvider bean. Alternatively, consider using the UserDetailsService in a manually instantiated DaoAuthenticationProvider.
+2025-12-30 12:05:13.586 [main] INFO  o.s.d.j.r.query.QueryEnhancerFactory - Hibernate is in classpath; If applicable, HQL parser will be used.
+2025-12-30 12:05:14.253 [main] WARN  o.s.b.a.o.j.JpaBaseConfiguration$JpaWebConfiguration - spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2025-12-30 12:05:14.656 [main] INFO  o.s.b.a.e.web.EndpointLinksResolver - Exposing 4 endpoints beneath base path '/actuator'
+2025-12-30 12:05:14.743 [main] INFO  o.s.s.web.DefaultSecurityFilterChain - Will secure any request with [org.springframework.security.web.session.DisableEncodeUrlFilter@170a5bc8, org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter@63ec3626, org.springframework.security.web.context.SecurityContextHolderFilter@3c3b7825, org.springframework.security.web.header.HeaderWriterFilter@68fbad62, org.springframework.web.filter.CorsFilter@28debadc, org.springframework.security.web.authentication.logout.LogoutFilter@6cf50207, com.example.gateway.config.security.JwtAuthenticationFilter@376af784, org.springframework.security.web.savedrequest.RequestCacheAwareFilter@71878833, org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter@73c842dc, org.springframework.security.web.authentication.AnonymousAuthenticationFilter@3593a38d, org.springframework.security.web.session.SessionManagementFilter@8b24111, org.springframework.security.web.access.ExceptionTranslationFilter@747d1e03, org.springframework.security.web.access.intercept.AuthorizationFilter@57eb4b8b]
+2025-12-30 12:05:15.168 [main] INFO  o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8081"]
+2025-12-30 12:05:15.185 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 8081 (http) with context path '/'
+2025-12-30 12:05:15.198 [main] INFO  c.example.gateway.GatewayApplication - Started GatewayApplication in 6.463 seconds (process running for 7.009)
+2025-12-30 12:05:15.307 [scheduling-1] DEBUG org.hibernate.SQL - 
+    /* <criteria> */ select
+        count(pe1_0.id) 
+    from
+        punches pe1_0 
+    where
+        pe1_0.status=?
+2025-12-30 12:05:15.319 [scheduling-1] DEBUG org.hibernate.SQL - 
+    /* <criteria> */ select
+        count(pe1_0.id) 
+    from
+        punches pe1_0 
+    where
+        pe1_0.status=?
+2025-12-30 12:05:15.322 [scheduling-1] DEBUG org.hibernate.SQL - 
+    /* <criteria> */ select
+        count(pe1_0.id) 
+    from
+        punches pe1_0 
+    where
+        pe1_0.status=?
+2025-12-30 12:05:15.324 [scheduling-1] DEBUG org.hibernate.SQL - 
+    /* <criteria> */ select
+        count(pe1_0.id) 
+    from
+        punches pe1_0 
+    where
+        pe1_0.status=?
+2025-12-30 12:05:15.328 [scheduling-1] INFO  c.e.g.s.m.QueueHealthService - Queue Health - Pending: 0, Processing: 0, Sent: 0, Dead: 0, Healthy: true
+2025-12-30 12:05:15.334 [scheduling-1] INFO  c.e.g.s.m.RetentionCleanupService - Cleaning sent records older than 7 days (before 2025-12-23T06:35:15.334963600Z)
+2025-12-30 12:05:15.334 [scheduling-1] INFO  c.e.g.s.m.RetentionCleanupService - Cleaning dead records older than 30 days (before 2025-11-30T06:35:15.334963600Z)
+2025-12-30 12:05:15.335 [scheduling-1] INFO  c.e.g.s.m.RetentionCleanupService - Cleaning pending records older than 30 days (before 2025-11-30T06:35:15.334963600Z)
+2025-12-30 12:05:15.335 [scheduling-1] INFO  c.e.g.s.m.RetentionCleanupService - Retention cleanup completed
+2025-12-30 12:06:15.199 [scheduling-1] DEBUG org.hibernate.SQL - 
+    /* <criteria> */ select
+        count(pe1_0.id) 
+    from
+        punches pe1_0 
+    where
+        pe1_0.status=?
+2025-12-30 12:06:15.203 [scheduling-1] DEBUG org.hibernate.SQL - 
+    /* <criteria> */ select
+        count(pe1_0.id) 
+    from
+        punches pe1_0 
+    where
+        pe1_0.status=?
+2025-12-30 12:06:15.205 [scheduling-1] DEBUG org.hibernate.SQL - 
+    /* <criteria> */ select
+        count(pe1_0.id) 
+    from
+        punches pe1_0 
+    where
+        pe1_0.status=?
+2025-12-30 12:06:15.208 [scheduling-1] DEBUG org.hibernate.SQL - 
+    /* <criteria> */ select
+        count(pe1_0.id) 
+    from
+        punches pe1_0 
+    where
+        pe1_0.status=?
+2025-12-30 12:06:15.209 [scheduling-1] INFO  c.e.g.s.m.QueueHealthService - Queue Health - Pending: 0, Processing: 0, Sent: 0, Dead: 0, Healthy: true
+2025-12-30 12:07:15.206 [scheduling-1] DEBUG org.hibernate.SQL - 
+    /* <criteria> */ select
+        count(pe1_0.id) 
+    from
+        punches pe1_0 
+    where
+        pe1_0.status=?
+2025-12-30 12:07:15.209 [scheduling-1] DEBUG org.hibernate.SQL - 
+    /* <criteria> */ select
+        count(pe1_0.id) 
+    from
+        punches pe1_0 
+    where
+        pe1_0.status=?
+2025-12-30 12:07:15.212 [scheduling-1] DEBUG org.hibernate.SQL - 
+    /* <criteria> */ select
+        count(pe1_0.id) 
+    from
+        punches pe1_0 
+    where
+        pe1_0.status=?
+2025-12-30 12:07:15.215 [scheduling-1] DEBUG org.hibernate.SQL - 
+    /* <criteria> */ select
+        count(pe1_0.id) 
+    from
+        punches pe1_0 
+    where
+        pe1_0.status=?
+2025-12-30 12:07:15.216 [scheduling-1] INFO  c.e.g.s.m.QueueHealthService - Queue Health - Pending: 0, Processing: 0, Sent: 0, Dead: 0, Healthy: true
+2025-12-30 12:08:15.204 [scheduling-1] DEBUG org.hibernate.SQL - 
+    /* <criteria> */ select
+        count(pe1_0.id) 
+    from
+        punches pe1_0 
+    where
+        pe1_0.status=?
+2025-12-30 12:08:15.207 [scheduling-1] DEBUG org.hibernate.SQL - 
+    /* <criteria> */ select
+        count(pe1_0.id) 
+    from
+        punches pe1_0 
+    where
+        pe1_0.status=?
+2025-12-30 12:08:15.210 [scheduling-1] DEBUG org.hibernate.SQL - 
+    /* <criteria> */ select
+        count(pe1_0.id) 
+    from
+        punches pe1_0 
+    where
+        pe1_0.status=?
+2025-12-30 12:08:15.212 [scheduling-1] DEBUG org.hibernate.SQL - 
+    /* <criteria> */ select
+        count(pe1_0.id) 
+    from
+        punches pe1_0 
+    where
+        pe1_0.status=?
+2025-12-30 12:08:15.214 [scheduling-1] INFO  c.e.g.s.m.QueueHealthService - Queue Health - Pending: 0, Processing: 0, Sent: 0, Dead: 0, Healthy: true
+2025-12-30 12:09:15.208 [scheduling-1] DEBUG org.hibernate.SQL - 
+    /* <criteria> */ select
+        count(pe1_0.id) 
+    from
+        punches pe1_0 
+    where
+        pe1_0.status=?
+2025-12-30 12:09:15.213 [scheduling-1] DEBUG org.hibernate.SQL - 
+    /* <criteria> */ select
+        count(pe1_0.id) 
+    from
+        punches pe1_0 
+    where
+        pe1_0.status=?
+2025-12-30 12:09:15.217 [scheduling-1] DEBUG org.hibernate.SQL - 
+    /* <criteria> */ select
+        count(pe1_0.id) 
+    from
+        punches pe1_0 
+    where
+        pe1_0.status=?
+2025-12-30 12:09:15.221 [scheduling-1] DEBUG org.hibernate.SQL - 
+    /* <criteria> */ select
+        count(pe1_0.id) 
+    from
+        punches pe1_0 
+    where
+        pe1_0.status=?
+2025-12-30 12:09:15.223 [scheduling-1] INFO  c.e.g.s.m.QueueHealthService - Queue Health - Pending: 0, Processing: 0, Sent: 0, Dead: 0, Healthy: true
